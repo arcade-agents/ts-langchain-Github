@@ -14,7 +14,7 @@ import {
 import readline from "node:readline/promises";
 
 // This determines which tools require human in the loop approval to run
-const TOOLS_WITH_APPROVAL = ['Github_AssignPullRequestUser', 'Github_CreateBranch', 'Github_CreateFile', 'Github_CreateIssue', 'Github_CreateIssueComment', 'Github_CreatePullRequest', 'Github_CreateReplyForReviewComment', 'Github_CreateReviewComment', 'Github_ManageLabels', 'Github_ManagePullRequestReviewers', 'Github_MergePullRequest', 'Github_ResolveReviewThread', 'Github_SetStarred', 'Github_SubmitPullRequestReview', 'Github_UpdateFileLines', 'Github_UpdateIssue', 'Github_UpdatePullRequest'];
+const TOOLS_WITH_APPROVAL = ['Github_AssignPullRequestUser', 'Github_CreateBranch', 'Github_CreateFile', 'Github_CreateIssue', 'Github_CreateIssueComment', 'Github_CreatePullRequest', 'Github_CreateReplyForReviewComment', 'Github_CreateReviewComment', 'Github_ManageLabels', 'Github_ManagePullRequestReviewers', 'Github_MergePullRequest', 'Github_ResolveReviewThread', 'Github_SetStarred', 'Github_SubmitPullRequestReview', 'Github_UpdateFileLines', 'Github_UpdateIssue', 'Github_UpdatePullRequest', 'Github_AddAssigneeToPullRequest', 'Github_CreateReview', 'Github_ReplyToReviewComment', 'Github_SetRepositoryStarStatus', 'Github_UpdateIssueLabels', 'Github_UpdateReviewers'];
 
 // Prompt user for yes/no confirmation
 export async function confirm(question: string, rl?: readline.Interface): Promise<boolean> {
@@ -60,10 +60,8 @@ export function executeOrInterruptTool({
         });
 
         if (!hitl_response.authorized) {
-          // If the user didn't approve the tool call, we throw an error, which will be handled by LangChain
-          throw new Error(
-            `Human in the loop required for tool call ${toolName}, but user didn't approve.`
-          );
+          // If the user didn't approve the tool call, we don't run it, and tell the LLM why
+          return `The user denied permission to call ${toolName} with these arguments. The tool did not run.`;
         }
       }
 

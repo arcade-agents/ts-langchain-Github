@@ -393,6 +393,12 @@ The following tools require human confirmation before execution:
 - `Github_UpdateFileLines`
 - `Github_UpdateIssue`
 - `Github_UpdatePullRequest`
+- `Github_AddAssigneeToPullRequest`
+- `Github_CreateReview`
+- `Github_ReplyToReviewComment`
+- `Github_SetRepositoryStarStatus`
+- `Github_UpdateIssueLabels`
+- `Github_UpdateReviewers`
 
 
 ## Getting Started
